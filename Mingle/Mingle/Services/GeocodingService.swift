@@ -26,7 +26,7 @@ final class GeocodingService {
             throw GeocodingError.notFound
         }
 
-        let coordinate = item.location.coordinate 
+        let coordinate = item.placemark.coordinate 
             return coordinate
     }
 }

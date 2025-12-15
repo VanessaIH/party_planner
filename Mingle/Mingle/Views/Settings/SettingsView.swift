@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var showAbout = false
     @State private var showLegal = false
     @State private var showDeleteConfirm = false
+    @State private var showHelpChat = false
 
     var body: some View {
         NavigationStack {
@@ -51,6 +52,18 @@ struct SettingsView: View {
                         }
                         .sheet(isPresented: $showLegal) {
                             LegalInfoView()
+                        }
+                        
+                        // Help Chat Section
+                        SettingsButton(
+                            label: "Help Chat",
+                            icon: "message.circle.fill",
+                            color: .green
+                        ) {
+                            showHelpChat.toggle()
+                        }
+                        .sheet(isPresented: $showHelpChat) {
+                            HelpChatView()
                         }
                     }
                     
@@ -163,7 +176,6 @@ struct SettingsButton: View {
         }
     }
 }
-
 //
 // MARK: - About App View
 //
@@ -175,12 +187,10 @@ struct AboutMingleView: View {
                     .font(.largeTitle.bold())
                 
                 Text("""
-                Mingle is a student networking app designed to help hosts and guests connect during campus events. It enables event creation, participation, and real-time engagement in a seamless and social environment.
+                Mingle is a student networking app designed to help hosts and guests connect during campus events. It enables event creation, participation, and real-time engagement in a seamless social environment.
 
-                Our goal is to make every interaction on campus meaningful — whether through study groups, club events, or spontaneous meetups.
-
-                Developed by Roszhan Raj Meenakshi Sundhresan  
-                California State University, Fullerton  
+                Developed by Roszhan Raj Meenakshi Sundhresan
+                California State University, Fullerton
                 Version 1.0.0
                 """)
                 .font(.body)
@@ -204,14 +214,10 @@ struct LegalInfoView: View {
                     .font(.largeTitle.bold())
                 
                 Text("""
-                Version: 1.0.0  
+                Version: 1.0.0
                 © 2025 Mingle. All rights reserved.
 
-                Mingle and its associated designs, interfaces, and functionality are the intellectual property of Roszhan Raj Meenakshi Sundhresan.
-
-                Unauthorized copying, modification, or distribution of this application or any part of it is strictly prohibited and may result in legal consequences.
-
-                For inquiries or permissions, please contact the developer.
+                Unauthorized copying, modification, or distribution of this app is prohibited.
                 """)
                 .font(.body)
                 .multilineTextAlignment(.leading)
@@ -222,3 +228,4 @@ struct LegalInfoView: View {
         }
     }
 }
+
